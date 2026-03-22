@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Аналитический дашборд результатов опроса по ИИ и вайбкодингу">
+  <title>Результаты — AI Survey</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Основная навигация">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" aria-label="AI Survey — Главная">
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="url(#g)" stroke-width="2"/><path d="M9 14l3 3 7-7" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6c63ff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs></svg>
+        AI Survey
+      </a>
+      <div class="burger" aria-label="Открыть меню" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="survey.html">Опрос</a></li>
+        <li><a href="results.html" class="active">Результаты</a></li>
+        <li><a href="#" class="nav-btn-register" data-modal="register">Регистрация</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container" style="padding-top:32px;padding-bottom:80px">
+
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h1>🤖 <span class="gradient-text">ИИ — Аналитик опроса</span></h1>
+        <div class="source-buttons">
+          <button class="btn btn-secondary active-source" id="btnPlatformData" aria-label="Использовать данные платформы">
+            📊 Данные платформы
+          </button>
+          <div class="file-upload-wrap">
+            <button class="btn btn-outline" id="btnUploadLabel" aria-label="Загрузить сторонний опрос">
+              📁 Загрузить файл
+            </button>
+            <input type="file" id="fileUpload" accept=".csv,.json,.xlsx,.xls" aria-label="Выбрать файл опроса">
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Stats Bar -->
+      <div class="mini-stats" id="miniStats" style="display:none">
+        <div class="mini-stat"><span class="label">Ответов:</span> <span class="value" id="statTotal">—</span></div>
+        <div class="mini-stat"><span class="label">Ср. уровень:</span> <span class="value" id="statAvgLevel">—</span></div>
+        <div class="mini-stat"><span class="label">Топ-инструмент:</span> <span class="value" id="statTopTool">—</span></div>
+        <div class="mini-stat"><span class="label">Новичков:</span> <span class="value" id="statBeginners">—</span></div>
+      </div>
+
+      <!-- Mapping Screen (hidden by default) -->
+      <div class="mapping-screen hidden" id="mappingScreen">
+        <h3 class="gradient-text">📋 Сопоставление колонок</h3>
+        <p class="text-dim" style="margin-bottom:20px;font-size:0.9rem">Выберите, какая колонка вашего файла соответствует нужным данным:</p>
+        <div class="mapping-grid" id="mappingGrid"></div>
+        <button class="btn btn-primary" id="btnConfirmMapping">✓ Подтвердить и построить дашборд</button>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="filters-bar hidden" id="filtersBar">
+        <span style="font-size:0.85rem;font-weight:600;color:var(--text)">🔽 Фильтры</span>
+        <div class="filter-group">
+          <label for="filterLevel">Уровень:</label>
+          <select id="filterLevel" class="filter-select"><option value="">Все</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterExp">Стаж:</label>
+          <select id="filterExp" class="filter-select"><option value="">Все</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterTool">Инструмент:</label>
+          <select id="filterTool" class="filter-select"><option value="">Все</option></select>
+        </div>
+      </div>
+
+      <!-- Metric Cards -->
+      <div class="grid grid-6 hidden" id="metricsGrid" style="margin-bottom:24px">
+        <div class="metric-card">
+          <div class="metric-icon purple">👥</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mTotal">0</div>
+            <div class="metric-label">Всего ответов</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon cyan">📊</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mAvgLevel">0</div>
+            <div class="metric-label">Средний уровень</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon pink">💬</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mComments">0</div>
+            <div class="metric-label">Комментариев</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">🏆</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mTopTool">—</div>
+            <div class="metric-label" id="mTopToolPct">Топ-инструмент</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon yellow">🌱</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mBeginners">0%</div>
+            <div class="metric-label">Доля новичков</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">🔧</div>
+          <div class="metric-info">
+            <div class="metric-value" id="mUnique">0</div>
+            <div class="metric-label">Уникальных инструментов</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1: Level + Experience -->
+      <div class="dash-row hidden" id="chartsRow1">
+        <div class="chart-card">
+          <h3><span>📊</span> Уровень владения ИИ</h3>
+          <div class="chart-wrapper"><canvas id="chartLevel"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><span>⏱️</span> Сроки использования ИИ</h3>
+          <div class="chart-wrapper"><canvas id="chartExperience"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2: Treemap + Tools Table -->
+      <div class="dash-row hidden" id="chartsRow2">
+        <div class="chart-card">
+          <h3><span>🗺️</span> Карта инструментов</h3>
+          <div class="chart-wrapper"><canvas id="chartTreemap"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><span>🏅</span> Рейтинг ИИ-инструментов</h3>
+          <div id="toolsTableWrap" style="max-height:400px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3: Difficulties + Successes -->
+      <div class="dash-row hidden" id="chartsRow3">
+        <div class="chart-card">
+          <h3><span>⚠️</span> Основные сложности</h3>
+          <div class="chart-wrapper"><canvas id="chartDifficulties"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><span>✅</span> Основные успехи</h3>
+          <div class="chart-wrapper"><canvas id="chartSuccesses"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Interesting Comments + All Comments -->
+      <div class="dash-row hidden" id="chartsRow4">
+        <div class="chart-card">
+          <h3><span>💡</span> Интересные комментарии</h3>
+          <div id="interestingComments" class="comments-list"></div>
+        </div>
+        <div class="chart-card">
+          <h3><span>📝</span> Комментарии участников</h3>
+          <div id="commentsList" class="comments-list"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="card" style="text-align:center;padding:80px 24px">
+        <p style="font-size:3rem;margin-bottom:16px">📊</p>
+        <h2 style="margin-bottom:12px">Загрузите данные для анализа</h2>
+        <p class="text-dim" style="margin-bottom:32px">Нажмите «Данные платформы» для демонстрации или загрузите свой файл (CSV, JSON, XLSX).</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AI Survey — Исследование владения ИИ-инструментами</p>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-label="Регистрация">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="gradient-text">Регистрация</h3>
+        <button class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Email <span class="required">*</span></label>
+          <input type="email" id="regEmail" class="form-input" placeholder="your@email.com" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Пароль <span class="required">*</span></label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Минимум 6 символов" required minlength="6" aria-required="true">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">Зарегистрироваться</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:0.85rem;color:var(--text-muted)">Уже есть аккаунт? <a href="#">Войти</a></p>
+    </div>
+  </div>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.1/dist/chartjs-chart-treemap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script src="js/common.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

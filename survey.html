@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Опрос по использованию ИИ и вайбкодинга — оцените свой уровень и поделитесь опытом">
+  <title>Опрос — AI Survey</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Основная навигация">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" aria-label="AI Survey — Главная">
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="url(#g)" stroke-width="2"/><path d="M9 14l3 3 7-7" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6c63ff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs></svg>
+        AI Survey
+      </a>
+      <div class="burger" aria-label="Открыть меню" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="survey.html" class="active">Опрос</a></li>
+        <li><a href="results.html">Результаты</a></li>
+        <li><a href="#" class="nav-btn-register" data-modal="register">Регистрация</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="survey-container">
+      <div class="survey-header animate-target">
+        <h1><span class="gradient-text">Опрос:</span> ваш опыт работы с ИИ</h1>
+        <p>Заполните форму — это займёт около 2 минут. Ваши ответы помогут создать объективную картину использования ИИ-инструментов.</p>
+      </div>
+
+      <form id="surveyForm" class="survey-form animate-target delay-1" novalidate>
+
+        <!-- Registration -->
+        <p class="form-section-title">Данные участника</p>
+
+        <div class="form-group">
+          <label for="participantEmail" class="form-label">
+            Email участника <span class="required">*</span>
+          </label>
+          <input type="email" id="participantEmail" class="form-input" placeholder="your@email.com" required aria-required="true">
+          <p class="form-error" aria-live="polite">Введите корректный email</p>
+          <p class="form-hint">Ваш email не будет опубликован и используется только для идентификации ответа.</p>
+        </div>
+
+        <!-- Level -->
+        <p class="form-section-title">Оценка навыков</p>
+
+        <div class="form-group" id="levelGroup">
+          <label class="form-label">
+            Оцените свой уровень владения ИИ <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="level" id="level1" value="Новичок">
+              <label for="level1">🌱 Новичок</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="level2" value="Начинающий">
+              <label for="level2">📘 Начинающий</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="level3" value="Средний">
+              <label for="level3">⚡ Средний</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="level4" value="Продвинутый">
+              <label for="level4">🚀 Продвинутый</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="level" id="level5" value="Эксперт">
+              <label for="level5">👑 Эксперт</label>
+            </div>
+          </div>
+          <p class="form-error" aria-live="polite">Выберите уровень владения</p>
+        </div>
+
+        <!-- AI Tool -->
+        <p class="form-section-title">Инструменты и опыт</p>
+
+        <div class="form-group">
+          <label for="aiTool" class="form-label">
+            Ваш основной ИИ-помощник <span class="required">*</span>
+          </label>
+          <select id="aiTool" class="form-select" required aria-required="true">
+            <option value="">Выберите инструмент</option>
+            <option value="ChatGPT">ChatGPT</option>
+            <option value="Claude">Claude</option>
+            <option value="Gemini">Gemini</option>
+            <option value="Copilot">Copilot</option>
+            <option value="Midjourney">Midjourney</option>
+            <option value="Cursor">Cursor</option>
+            <option value="YandexGPT">YandexGPT</option>
+            <option value="Другое">Другое</option>
+          </select>
+          <p class="form-error" aria-live="polite">Выберите ИИ-помощника</p>
+          <div class="other-input-wrap" id="otherToolWrap">
+            <input type="text" id="otherTool" class="form-input" placeholder="Введите название инструмента" aria-label="Другой ИИ-инструмент">
+            <p class="form-error" aria-live="polite">Укажите название инструмента</p>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group">
+          <label for="experience" class="form-label">
+            Как давно вы используете ИИ? <span class="required">*</span>
+          </label>
+          <select id="experience" class="form-select" required aria-required="true">
+            <option value="">Выберите срок</option>
+            <option value="Меньше месяца">Меньше месяца</option>
+            <option value="1–6 месяцев">1–6 месяцев</option>
+            <option value="6–12 месяцев">6–12 месяцев</option>
+            <option value="1–2 года">1–2 года</option>
+            <option value="Более 2 лет">Более 2 лет</option>
+          </select>
+          <p class="form-error" aria-live="polite">Выберите срок использования</p>
+        </div>
+
+        <!-- Difficulties -->
+        <p class="form-section-title">Ваш опыт</p>
+
+        <div class="form-group">
+          <label for="difficulties" class="form-label">В чём сложности?</label>
+          <textarea id="difficulties" class="form-textarea" placeholder="Опишите основные трудности при работе с ИИ..." rows="3" aria-label="Сложности при работе с ИИ"></textarea>
+          <p class="form-hint">Необязательное поле. Расскажите о проблемах, барьерах, неудобствах.</p>
+        </div>
+
+        <!-- Successes -->
+        <div class="form-group">
+          <label for="successes" class="form-label">В чём успехи?</label>
+          <textarea id="successes" class="form-textarea" placeholder="Расскажите о достижениях и полезных результатах..." rows="3" aria-label="Успехи при работе с ИИ"></textarea>
+          <p class="form-hint">Необязательное поле. Поделитесь конкретными результатами и достижениями.</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg" style="flex:1">
+            📤 Отправить
+          </button>
+          <button type="button" id="clearBtn" class="btn btn-danger btn-lg">
+            🗑️ Очистить
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AI Survey — Исследование владения ИИ-инструментами</p>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-label="Регистрация">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="gradient-text">Регистрация</h3>
+        <button class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Email <span class="required">*</span></label>
+          <input type="email" id="regEmail" class="form-input" placeholder="your@email.com" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Пароль <span class="required">*</span></label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Минимум 6 символов" required minlength="6" aria-required="true">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">Зарегистрироваться</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:0.85rem;color:var(--text-muted)">Уже есть аккаунт? <a href="#">Войти</a></p>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/survey.js"></script>
+</body>
+</html>
